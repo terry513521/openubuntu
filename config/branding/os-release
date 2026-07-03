@@ -1,0 +1,13 @@
+NAME="openubuntu"
+PRETTY_NAME="openubuntu 0.1.0"
+ID=openubuntu
+ID_LIKE=ubuntu debian
+VERSION="0.1.0 (open)"
+VERSION_ID="0.1.0"
+VERSION_CODENAME=open
+UBUNTU_CODENAME=noble
+HOME_URL="https://github.com/openubuntu/openubuntu"
+SUPPORT_URL="https://github.com/openubuntu/openubuntu/issues"
+BUG_REPORT_URL="https://github.com/openubuntu/openubuntu/issues"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+LOGO=openubuntu

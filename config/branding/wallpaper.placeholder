@@ -1,0 +1,11 @@
+# Placeholder for openubuntu desktop wallpaper
+#
+# Replace this file with a PNG (recommended: 1920x1080) named wallpaper.png
+# and uncomment the branding hook in scripts/04-apply-branding.sh.
+#
+# Suggested location in the live system:
+#   /usr/share/wallpapers/openubuntu/wallpaper.png
+#
+# KDE looks for wallpapers under /usr/share/wallpapers/ or via
+# plasma-desktop default image settings in:
+#   /etc/skel/.config/plasma-org.kde.plasma.desktop-appletsrc

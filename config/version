@@ -1,0 +1,4 @@
+OPENUBUNTU_VERSION=0.1.0
+OPENUBUNTU_CODENAME=open
+UBUNTU_SUITE=noble
+UBUNTU_MIRROR=http://archive.ubuntu.com/ubuntu

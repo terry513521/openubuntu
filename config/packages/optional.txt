@@ -1,0 +1,28 @@
+# Optional packages — NOT installed by default
+# Enable by setting INSTALL_OPTIONAL=1 in the environment or editing build.sh
+#
+# Browser choice (pick one; Firefox is larger but well-integrated):
+# firefox
+# chromium-browser
+#
+# Firmware (recommended for real hardware ISOs, increases image size):
+# linux-firmware
+# firmware-sof-signed
+#
+# Installer (Calamares — stub config in config/calamares/):
+# calamares
+# calamares-settings-ubuntu
+#
+# Legacy Ubiquity installer (Ubuntu's default installer — heavy):
+# ubiquity
+# ubiquity-frontend-kde
+#
+# Extra utilities:
+# git
+# vim
+# flatpak
+# snapd
+
+firefox
+linux-firmware
+calamares

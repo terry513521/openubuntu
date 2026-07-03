@@ -1,0 +1,67 @@
+# openubuntu base system — minimal Ubuntu userspace
+# Installed during debootstrap (first stage) and reinforced in chroot.
+
+# Core
+systemd
+systemd-sysv
+dbus
+udev
+
+# Networking
+network-manager
+network-manager-gnome
+wpasupplicant
+iproute2
+iputils-ping
+dnsutils
+
+# Package management & essentials
+apt
+apt-utils
+ca-certificates
+gnupg
+lsb-release
+software-properties-common
+
+# Users & privileges
+sudo
+adduser
+
+# Filesystem & storage
+parted
+gdisk
+e2fsprogs
+dosfstools
+
+# Boot
+grub-efi-amd64-bin
+grub-pc-bin
+shim-signed
+
+# Kernel (generic HWE optional — standard generic is leaner)
+linux-image-generic
+linux-headers-generic
+
+# Locale & console
+locales
+console-setup
+keyboard-configuration
+
+# Compression for live image
+squashfs-tools
+
+# Live / installer helpers
+casper
+lupin-casper
+discover
+laptop-detect
+os-prober
+
+# Minimal CLI tools
+nano
+less
+man-db
+wget
+curl
+rsync
+htop

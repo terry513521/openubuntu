@@ -1,0 +1,74 @@
+# openubuntu CI: fast validation on push; full ISO build on manual dispatch.
+#
+# Tradeoff: a full ISO build takes ~30–90 minutes and produces a multi-GB
+# artifact. Pushes to main only run validate. Use "Run workflow" with
+# build_full_iso=true for a release-style ISO artifact.
+
+name: Build ISO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      build_full_iso:
+        description: Run full ISO build (slow, large artifact)
+        type: boolean
+        default: false
+
+concurrency:
+  group: openubuntu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate scripts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install validation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y shellcheck debootstrap
+
+      - name: Make scripts executable
+        run: chmod +x build.sh wsl-build.sh scripts/*.sh
+
+      - name: Run validate-build.sh
+        run: ./scripts/validate-build.sh
+
+  build-iso:
+    name: Build ISO
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && inputs.build_full_iso
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            debootstrap \
+            squashfs-tools \
+            xorriso \
+            grub-efi-amd64-bin \
+            grub-pc-bin \
+            grub-common \
+            rsync
+
+      - name: Build ISO
+        run: sudo ./build.sh
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: openubuntu-iso-${{ github.sha }}
+          path: output/*.iso
+          retention-days: 14
+          if-no-files-found: error

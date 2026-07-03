@@ -1,0 +1,38 @@
+# Build artifacts
+build/
+output/
+cache/
+*.iso
+*.img
+
+# Chroot and live-build working trees
+chroot/
+binary/
+config/binary
+config/bootstrap
+config/chroot
+config/package-lists
+.auto/
+local/
+
+# Squashfs and ISO staging
+squashfs/
+iso-staging/
+live-image/
+
+# Logs and temp files
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Secrets (never commit)
+.env
+*.key
+*.pem

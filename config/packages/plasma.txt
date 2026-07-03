@@ -1,0 +1,69 @@
+# KDE Plasma — minimal desktop stack (not full Kubuntu)
+#
+# Design choices:
+# - plasma-desktop meta pulls core Plasma shell without KDE Applications bundle
+# - sddm is the display manager (lightweight, KDE-native)
+# - konsole + dolphin cover terminal and file management
+# - breeze theme/icon set for default KDE look without extra apps
+# - pipewire stack for modern audio (standard on Ubuntu 24.04)
+# - xorg for broad hardware support (wayland session still available via Plasma)
+#
+# Explicitly excluded (documented in README):
+# - kde-full, kubuntu-desktop, kde-standard metapackages
+# - office suites, kontact, kdenlive, games, akregator, etc.
+
+# Display manager & session
+sddm
+plasma-desktop
+plasma-workspace
+plasma-nm
+kwin-x11
+kwin-wayland
+
+# Essential KDE apps (minimal)
+konsole
+dolphin
+systemsettings
+kinfocenter
+plasma-discover
+kde-spectacle
+
+# Integration & portals
+xdg-desktop-portal
+xdg-desktop-portal-kde
+
+# Audio / video (minimal pipewire)
+pipewire
+pipewire-pulse
+wireplumber
+
+# Fonts & rendering
+fonts-noto
+fonts-noto-cjk
+fonts-liberation
+
+# X11 session support
+xserver-xorg
+xserver-xorg-video-all
+xserver-xorg-input-all
+xinit
+
+# Polkit & PAM
+policykit-1
+libpam-systemd
+
+# KDE theming (lean)
+breeze
+breeze-icon-theme
+breeze-cursor-theme
+breeze-gtk-theme
+qqc2-desktop-style
+
+# Qt platform
+qt6-qpa-plugins
+
+# Power management
+powerdevil
+
+# File indexing (optional but expected by Dolphin — mlocate is lighter than baloo-heavy setups)
+# baloo is part of plasma-workspace; we keep default indexing minimal via skel config
